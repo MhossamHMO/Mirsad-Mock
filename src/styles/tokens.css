@@ -1,0 +1,151 @@
+/* Local fonts (offline). Font names live only in this file. */
+@import '@fontsource/cairo/400.css';
+@import '@fontsource/cairo/500.css';
+@import '@fontsource/cairo/600.css';
+@import '@fontsource/cairo/700.css';
+@import '@fontsource/cairo/800.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/outfit/500.css';
+
+/*
+ * Mirsad design tokens. The ONLY file allowed to hold colour values or font names.
+ * Documented in docs/design-system.md; keep the two in sync.
+ * light-dark(light, dark) follows color-scheme, set by data-theme on <html>.
+ */
+:root {
+  color-scheme: light;
+  --font-sans: 'Cairo', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-brand: 'Outfit', 'Cairo', sans-serif; /* wordmark only */
+
+  /* brand palette, 17 Dec 2026 (dark to light):
+     #0A0F14 near-black, #0F3D3E deep teal, #2E6F73 teal, #7FB3B8 light teal, #EADCC8 sand, #C6601F orange accent.
+     Other values below are tints or shades of these six, made for contrast. */
+  --p-black: #0A0F14;
+  --p-deep: #0F3D3E;
+  --p-teal: #2E6F73;
+  --p-light: #7FB3B8;
+  --p-sand: #EADCC8;
+  --p-orange: #C6601F;
+  --navy-solid: #0F3D3E; /* tip and tooltip surface */
+  --teal-solid: #2E6F73;
+  --brand-navy: light-dark(#0F3D3E, #EADCC8); /* brand ink: wordmark and star body */
+  --star-arm: #C6601F; /* the star's north arm */
+  --teal: light-dark(#2E6F73, #7FB3B8);
+  --white: #FFFFFF;
+
+  /* accent: orange, only for the one key action and for warnings */
+  --accent: light-dark(#A9521A, #C6601F);
+  --accent-ink: light-dark(#FFFFFF, #0A0F14);
+  --accent-hover: light-dark(#8F4414, #D9733A);
+  --accent-line: light-dark(rgba(198, 96, 31, .55), rgba(198, 96, 31, .7));
+
+  /* text and lines */
+  --ink: light-dark(#0A0F14, #EADCC8);
+  --muted: light-dark(#2B3F44, #C9D3D2);
+  --faint: light-dark(#3E5458, #B9C6C8);
+  --line: light-dark(rgba(15, 61, 62, .16), rgba(127, 179, 184, .18));
+  --line-strong: light-dark(#C9BBA5, #2E5658);
+
+  /* background scene */
+  --bg: light-dark(#F3ECE1, #0A0F14);
+  --glow-teal: light-dark(rgba(127, 179, 184, .50), rgba(46, 111, 115, .42));
+  --glow-blue: light-dark(rgba(46, 111, 115, .24), rgba(15, 61, 62, .80));
+  --glow-violet: light-dark(rgba(198, 96, 31, .10), rgba(198, 96, 31, .10));
+  --curve-teal: rgba(46, 111, 115, .30);
+  --curve-blue: rgba(198, 96, 31, .16);
+
+  /* glass */
+  --slab: linear-gradient(160deg, light-dark(rgba(255, 252, 246, .62), rgba(15, 61, 62, .40)), light-dark(rgba(255, 252, 246, .30), rgba(10, 15, 20, .55)));
+  --slab-edge: light-dark(rgba(255, 255, 255, .92), rgba(127, 179, 184, .22));
+  --slab-shadow: inset 0 1.5px 0 light-dark(rgba(255, 255, 255, 1), rgba(127, 179, 184, .24)), 0 30px 80px -30px light-dark(rgba(10, 15, 20, .30), rgba(0, 0, 0, .8));
+  --card: light-dark(rgba(255, 252, 247, .64), rgba(15, 61, 62, .55));
+  --card-sheen: linear-gradient(165deg, light-dark(rgba(255, 255, 255, .55), rgba(127, 179, 184, .12)), transparent 46%);
+  --card-edge: light-dark(rgba(255, 255, 255, .98), rgba(127, 179, 184, .22));
+  --card-alt: light-dark(rgba(234, 220, 200, .40), rgba(127, 179, 184, .07));
+  --card-shadow: inset 0 1px 0 light-dark(rgba(255, 255, 255, 1), rgba(127, 179, 184, .20)), 0 14px 36px -12px light-dark(rgba(15, 61, 62, .20), rgba(0, 0, 0, .55)), 0 2px 8px light-dark(rgba(15, 61, 62, .05), rgba(0, 0, 0, .2));
+  --solid: light-dark(#FFFCF7, #0F2529); /* long text: reports, evidence, Ask */
+  --solid-alt: light-dark(#F6EFE4, #143236);
+  --pill: light-dark(rgba(255, 252, 247, .78), rgba(10, 24, 28, .78));
+  --pill-track: light-dark(rgba(234, 220, 200, .60), rgba(127, 179, 184, .07));
+  --pop-shadow: 0 24px 70px -12px light-dark(rgba(10, 15, 20, .36), rgba(0, 0, 0, .75));
+  --scrim: light-dark(rgba(10, 15, 20, .28), rgba(0, 0, 0, .55));
+  --blur: blur(30px) saturate(1.4);
+
+  /* hero band (Home) */
+  --hero: linear-gradient(135deg, #0A2A2B, #0F3D3E 45%, #245C5F);
+  --hero-ink: #EADCC8;
+  --hero-muted: #D6E6E7;
+  --hero-edge: rgba(127, 179, 184, .35);
+  --hero-pill: rgba(10, 15, 20, .28);
+
+  /* actions */
+  --btn-pri: light-dark(#0F3D3E, #7FB3B8);
+  --btn-pri-ink: light-dark(#FFFFFF, #0A0F14);
+  --btn-pri-hover: light-dark(#2E6F73, #A3CBCF);
+  --select: light-dark(#E1EEEE, rgba(127, 179, 184, .14));
+  --focus: 0 0 0 3px light-dark(rgba(46, 111, 115, .55), rgba(127, 179, 184, .6));
+  --fab-bg: linear-gradient(135deg, #0F3D3E, #2E6F73);
+  --fab-ring: rgba(198, 96, 31, .45);
+  --fab-shadow: 0 12px 32px -6px rgba(10, 15, 20, .5);
+
+  /* charts */
+  --bar: light-dark(#2E6F73, #7FB3B8);
+  --bar-soft: light-dark(#D8C9B0, #2A4547);
+  --bar-teal: light-dark(#0F3D3E, #EADCC8);
+  --bar-ref: light-dark(#0A0F14, #F5EDE1);
+
+  /* warning levels: Normal, Watch, High, Severe */
+  --ok-ink: light-dark(#1F5E45, #9FD9BE);
+  --ok-fill: light-dark(#DCEDE3, #12322B);
+  --ok-dot: #2E9A6E;
+  --watch-ink: light-dark(#6E5400, #F2D48A);
+  --watch-fill: light-dark(#FFF1C7, #2E2A14);
+  --watch-dot: #D4A20C;
+  --high-ink: light-dark(#8A3E0F, #F2AE7E);
+  --high-fill: light-dark(#F8E0CC, #3A2216);
+  --high-dot: #C6601F;
+  --sev-ink: light-dark(#9B1C1C, #FFB3AB);
+  --sev-fill: light-dark(#F9E0DC, #3D1A1E);
+  --sev-dot: #B83A32;
+  --count-bg: light-dark(#A9521A, #C6601F);
+
+  /* evidence labels */
+  --ev-off: light-dark(#1F5E45, #9FD9BE);
+  --ev-exp: light-dark(#454B7C, #C3C7E8); /* muted indigo, kept apart from Press (orange) and Our calculation (teal) */
+  --ev-calc: light-dark(#2E6F73, #7FB3B8);
+  --ev-press: light-dark(#8A3E0F, #F2AE7E);
+  --ev-na: light-dark(#4E5E62, #B9C6C8);
+
+  /* globe */
+  --g-ocean-a: light-dark(#FFFCF7, #1E5457);
+  --g-ocean-b: light-dark(#DCE9E9, #0F3D3E);
+  --g-ocean-c: light-dark(#A9C9CC, #071417);
+  --g-land: light-dark(#F6EFE3, #3B6366);
+  --g-border: light-dark(rgba(15, 61, 62, .22), rgba(234, 220, 200, .22));
+  --g-grat: light-dark(rgba(15, 61, 62, .07), rgba(234, 220, 200, .07));
+  --g-egypt: #2E6F73;
+  --g-conflict: light-dark(rgba(184, 58, 50, .22), rgba(184, 58, 50, .32));
+  --g-choke: light-dark(rgba(15, 61, 62, .14), rgba(127, 179, 184, .20));
+  --g-halo: light-dark(rgba(46, 111, 115, .22), rgba(127, 179, 184, .24));
+  --g-oil: #C6601F;
+  --g-money: light-dark(#3C5F8C, #9DB8DA);
+  --g-suez: light-dark(#2E6F73, #7FB3B8);
+  --g-wheat: light-dark(#8A6A00, #F2D48A);
+  --g-hot: #B83A32;
+  --g-choke-mark: light-dark(#0F3D3E, #EADCC8);
+  --g-label-halo: light-dark(#FFFCF7, #0A1A1E);
+
+  /* print */
+  --paper: #FFFFFF;
+  --paper-ink: #111111;
+
+  /* motion */
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --dur: .28s;
+  --dur-open: .52s;
+}
+:root[data-theme='dark'] { color-scheme: dark; }
+@media print {
+  :root, :root[data-theme='dark'] { color-scheme: light; }
+}
